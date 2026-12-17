@@ -1,0 +1,657 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智出行 · 让你的出行不再烧心</title>
+  <link rel="icon" type="image/png" href="static/logo.png?v=15" />
+  <link rel="preload" href="static/fonts/MaShanZheng-brand.woff2?v=1" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="static/style.css?v=72" />
+  <link rel="stylesheet" href="static/home_cards.css?v=42" />
+  <link rel="stylesheet" href="static/landing.css?v=6" />
+</head>
+<body class="in-landing">
+  <header class="topbar">
+    <a class="brand" id="brandHomeLink" href="./" title="返回主页">
+      <img class="brand-mark" src="static/logo.png?v=9" width="34" height="34" alt="智出行 Logo" />
+      <span class="brand-name">智出行</span>
+      <span class="brand-sub">让你的出行不再烧心</span>
+    </a>
+    <div class="topbar-right">
+      <span id="modeBadge" class="status"><i class="dot" aria-hidden="true"></i><span class="status-text">检测中</span></span>
+      <span class="aigc-badge" title="依据赛事附件三标注">规划由 AI 生成</span>
+      <button id="openShowcaseBtn" class="topbar-btn topbar-btn-showcase" type="button"
+              title="查看预置真实规划示例" aria-haspopup="menu" aria-expanded="false" aria-controls="showcasePopover">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        <span>规划示例</span>
+        <em id="showcaseCount" class="count-pill" hidden>3</em>
+      </button>
+      <a id="projectHomeLink" class="topbar-btn topbar-btn-repo"
+         href="https://gitee.com/wuchuanlei310/travel-planning-assistant"
+         target="_blank" rel="noopener noreferrer" title="打开 Gitee 项目主页">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <span>项目主页</span>
+        <svg class="topbar-ext-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <button id="openHistoryBtn" class="topbar-btn" type="button" title="历史记录">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <span>历史</span>
+        <em id="historyCount" class="count-pill" hidden>0</em>
+      </button>
+      <button id="openSettingsBtn" class="icon-ghost" type="button" title="接口设置" aria-label="接口设置">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ 第一页：一屏到底沉浸封面 + 底部横向 3D 弧形画廊 ============ -->
+  <section id="landingPage" class="lp-root" aria-label="智出行欢迎封面">
+    <div class="lp-bg-stage" aria-hidden="true">
+      <div class="lp-bg-layer is-active" data-bg-layer="0"><img alt="" decoding="async" fetchpriority="high" /></div>
+      <div class="lp-bg-layer" data-bg-layer="1"><img alt="" decoding="async" /></div>
+      <div class="lp-bg-scrim"></div>
+    </div>
+
+    <div class="lp-content">
+      <div class="lp-hero-core">
+        <h1 class="lp-hero-title">去看更美的风景</h1>
+        <button id="landingEnterBtn" type="button" class="lp-enter-btn">
+          <span>开始规划行程</span>
+          <span class="lp-enter-btn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="lp-dock" aria-label="山河风景横向画廊">
+        <div id="lpCarouselStage" class="lp-carousel-stage" role="region" aria-roledescription="carousel" aria-label="热门风景画廊"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第一页画廊高清赏图 Lightbox 浮层 -->
+  <div id="landingLightbox" class="lp-lightbox" hidden>
+    <div class="lp-lb-dialog" role="dialog" aria-modal="true" aria-labelledby="lpLbCity">
+      <div class="lp-lb-media">
+        <img id="lpLbImg" src="" alt="" />
+        <button id="lpLbPrev" type="button" class="lp-lb-nav lp-lb-prev" aria-label="上一张风景">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button id="lpLbNext" type="button" class="lp-lb-nav lp-lb-next" aria-label="下一张风景">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <span id="lpLbCounter" class="lp-lb-counter">1 / 16</span>
+      </div>
+      <div class="lp-lb-info">
+        <div class="lp-lb-top">
+          <div class="lp-lb-head-row">
+            <span id="lpLbBadge" class="lp-lb-badge">山川</span>
+            <button id="lpLbClose" type="button" class="lp-lb-close" aria-label="关闭赏图">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <h3 id="lpLbCity" class="lp-lb-city">黄山</h3>
+          <p id="lpLbSpot" class="lp-lb-spot">云海松涛</p>
+          <p id="lpLbDesc" class="lp-lb-desc"></p>
+          <div id="lpLbHighlights" class="lp-lb-highlights"></div>
+        </div>
+        <div class="lp-lb-actions">
+          <button id="lpLbPlanBtn" type="button" class="lp-lb-cta">
+            <span>去这里规划行程</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- ============ 整页通栏：与下方 4:6 严格对齐（左：出→目的→返 | 右：酒店单卡下拉 + 每日切换） ============ -->
+    <section id="tripRibbon" class="trip-ribbon" hidden>
+      <div id="intercityDiagram" class="ribbon-intercity"></div>
+      <div class="ribbon-right">
+        <div id="ribbonHotels" class="ribbon-hotels" hidden></div>
+        <div class="ribbon-days">
+          <div id="dayTabs" class="ribbon-day-tabs" role="tablist" aria-label="每日行程切换" aria-orientation="horizontal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 左侧：首屏磨砂悬浮规划卡 / 生成后 4:6 详情工作台 ============ -->
+    <aside class="panel" id="panel">
+      <!-- 规划条件表单（三段式原生 Sheet：固定标题 + 可滚表单 + 吸底主按钮） -->
+      <section class="composer" id="composer">
+        <form id="planForm" class="composer-form" autocomplete="off" novalidate>
+          <div class="composer-head">
+            <div id="editModeBar" class="edit-mode-bar" hidden>
+              <span>修改条件后可重新生成顺路方案</span>
+              <button id="cancelEditBtn" type="button" class="text-link">返回原行程</button>
+            </div>
+            <h1 class="composer-title">去看更美的风景</h1>
+          </div>
+
+          <div class="composer-body" id="composerBody">
+            <div class="route-card" role="group" aria-label="起止城市">
+              <div class="route-cell route-cell-dep">
+                <label for="departureCityInput">出发</label>
+                <input id="departureCityInput" name="departure_city" list="citySuggest" type="text" value="" placeholder="出发城市" required />
+              </div>
+              <div class="route-cell route-cell-dest">
+                <label for="cityInput">目的城市</label>
+                <input id="cityInput" name="city" list="citySuggest" type="text" value="" placeholder="想去哪里" required />
+              </div>
+              <div class="route-cell route-cell-ret">
+                <label for="returnCityInput">返回</label>
+                <input id="returnCityInput" name="return_city" list="citySuggest" type="text" value="" placeholder="返回城市" />
+              </div>
+            </div>
+            <datalist id="citySuggest">
+              <option value="北京"></option><option value="上海"></option><option value="广州"></option><option value="深圳"></option>
+              <option value="杭州"></option><option value="南京"></option><option value="西安"></option><option value="成都"></option>
+              <option value="重庆"></option><option value="武汉"></option><option value="长沙"></option><option value="苏州"></option>
+              <option value="厦门"></option><option value="青岛"></option><option value="郑州"></option><option value="合肥"></option>
+              <option value="济南"></option><option value="福州"></option><option value="昆明"></option><option value="贵阳"></option>
+              <option value="哈尔滨"></option><option value="沈阳"></option><option value="大连"></option><option value="三亚"></option>
+              <option value="海口"></option><option value="天津"></option><option value="太原"></option><option value="兰州"></option>
+              <option value="乌鲁木齐"></option><option value="拉萨"></option><option value="桂林"></option><option value="洛阳"></option>
+              <option value="长白山"></option><option value="大同"></option><option value="秦皇岛"></option><option value="香港"></option><option value="澳门"></option>
+            </datalist>
+
+            <div class="grouped-grid" role="group" aria-label="日期人数与预算">
+              <div class="grouped-cell grouped-cell-date" id="dateCell">
+                <label for="dateInput">出发日期</label>
+                <div class="date-display-row">
+                  <span class="date-display-text" id="dateDisplayText">
+                    <b id="dateMainText">--月--日</b><em id="dateWeekText"></em>
+                  </span>
+                  <svg class="cell-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="4" rx="2.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
+                  </svg>
+                </div>
+                <input id="dateInput" name="start_date" type="date" class="date-native-overlay" required aria-label="出发日期" />
+              </div>
+              <div class="grouped-cell grouped-cell-select">
+                <button id="daysSelectBtn" type="button" class="cell-select-trigger"
+                        data-select-input="daysInput" data-select-unit="天" data-min="1" data-max="7"
+                        aria-haspopup="listbox" aria-expanded="false" aria-controls="appleSelectMenu">
+                  <span class="cell-label">游玩天数</span>
+                  <span class="select-display-row">
+                    <span class="select-val"><b id="daysValText">3</b><em>天</em></span>
+                    <svg class="cell-icon cell-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+                    </svg>
+                  </span>
+                </button>
+                <input id="daysInput" name="days" type="hidden" value="3" data-min="1" data-max="7" />
+              </div>
+              <div class="grouped-cell grouped-cell-budget">
+                <label for="budgetInput">总预算（含大交通）</label>
+                <div class="grouped-affix">
+                  <span>¥</span>
+                  <input id="budgetInput" name="budget" type="number" inputmode="numeric" value="2000" min="100" step="50" required />
+                </div>
+              </div>
+              <div class="grouped-cell grouped-cell-select">
+                <button id="travelersSelectBtn" type="button" class="cell-select-trigger"
+                        data-select-input="travelersInput" data-select-unit="人" data-min="1" data-max="7"
+                        aria-haspopup="listbox" aria-expanded="false" aria-controls="appleSelectMenu">
+                  <span class="cell-label">出行人数</span>
+                  <span class="select-display-row">
+                    <span class="select-val"><b id="travelersValText">1</b><em>人</em></span>
+                    <svg class="cell-icon cell-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+                    </svg>
+                  </span>
+                </button>
+                <input id="travelersInput" name="travelers" type="hidden" value="1" data-min="1" data-max="7" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label id="companionLabel">出行特点（可多选）</label>
+              <div class="chips" id="companionTags" role="group" aria-labelledby="companionLabel">
+                <button type="button" class="chip on" data-val="松弛" aria-pressed="true">松弛</button>
+                <button type="button" class="chip" data-val="情侣" aria-pressed="false">情侣</button>
+                <button type="button" class="chip" data-val="穷游" aria-pressed="false">穷游</button>
+                <button type="button" class="chip" data-val="特种兵" aria-pressed="false">特种兵</button>
+                <button type="button" class="chip" data-val="带父母" aria-pressed="false">带父母</button>
+                <button type="button" class="chip" data-val="带小孩" aria-pressed="false">带小孩</button>
+              </div>
+              <input type="hidden" id="companionInput" value="松弛" />
+            </div>
+
+            <div class="field">
+              <label id="prefLabel">游玩偏好（可多选）</label>
+              <div class="chips" id="prefTags" role="group" aria-labelledby="prefLabel">
+                <button type="button" class="chip on" data-val="历史人文" aria-pressed="true">历史人文</button>
+                <button type="button" class="chip on" data-val="地道美食" aria-pressed="true">地道美食</button>
+                <button type="button" class="chip" data-val="自然风光" aria-pressed="false">自然风光</button>
+                <button type="button" class="chip" data-val="打卡出片" aria-pressed="false">拍照打卡</button>
+                <button type="button" class="chip" data-val="免费地标" aria-pressed="false">免费景点</button>
+              </div>
+            </div>
+
+            <div class="field custom-req">
+              <div class="field-head">
+                <label for="customNoteInput">自定义需求</label>
+                <button id="toggleAdvancedBtn" type="button" class="text-link inline-disclosure" aria-expanded="false" aria-controls="advancedFields">
+                  <span>精准细项</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <textarea id="customNoteInput" name="custom_note" rows="2" placeholder="如：必去钟楼，不去兵马俑，节奏轻松点…"></textarea>
+              <div class="quick-chips" id="customQuickChips">
+                <button type="button" data-note="节奏轻松点，每天只逛2个地方">轻松慢游</button>
+                <button type="button" data-note="想重点体验当地夜景和地道小吃">夜景小吃</button>
+                <button type="button" data-note="尽量少走路少爬山，行程舒适为主">少走少爬山</button>
+              </div>
+
+              <div id="advancedFields" class="adv-collapse" aria-hidden="true" inert>
+                <div class="adv-collapse-inner">
+                  <div class="adv-fields">
+                    <div class="grid-2">
+                      <div class="field">
+                        <label for="mustVisitInput">必去地点</label>
+                        <input id="mustVisitInput" name="must_visit" type="text" placeholder="如：钟楼、回民街…" />
+                      </div>
+                      <div class="field">
+                        <label for="avoidSpotsInput">避开地点</label>
+                        <input id="avoidSpotsInput" name="avoid_spots" type="text" placeholder="如：兵马俑…" />
+                      </div>
+                      <div class="field">
+                        <label for="maxSpotsInput">总景点数上限</label>
+                        <input id="maxSpotsInput" name="max_spots" type="number" inputmode="numeric" min="1" max="24" placeholder="不限" />
+                      </div>
+                      <div class="field">
+                        <label id="paceLabel">行程节奏</label>
+                        <div class="segmented liq-seg" id="paceSeg" data-liq-seg role="group" aria-labelledby="paceLabel">
+                          <button type="button" data-pace="relaxed" aria-pressed="false">轻松</button>
+                          <button type="button" data-pace="balanced" class="on" aria-pressed="true">适中</button>
+                          <button type="button" data-pace="packed" aria-pressed="false">紧凑</button>
+                        </div>
+                        <input type="hidden" id="paceInput" value="balanced" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="student-switches">
+              <label class="switch-card">
+                <span>
+                  <b>景点学生证半价</b>
+                  <small>公立景区 / 博物馆学生票</small>
+                </span>
+                <span class="liq-switch" data-liq-toggle>
+                  <input id="studentTicketToggle" type="checkbox" switch role="switch" />
+                  <span class="liq-track" aria-hidden="true"><span class="liq-thumb"></span></span>
+                </span>
+              </label>
+              <label class="switch-card">
+                <span>
+                  <b>高铁 / 火车学生票</b>
+                  <small>二等座 7.5 折（12306 区间）</small>
+                </span>
+                <span class="liq-switch" data-liq-toggle>
+                  <input id="studentRailToggle" type="checkbox" switch role="switch" />
+                  <span class="liq-track" aria-hidden="true"><span class="liq-thumb"></span></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="composer-cta">
+              <p id="formValidationHint" class="form-val-hint" role="alert" hidden></p>
+              <button id="submitBtn" type="submit" class="btn btn-primary btn-block">生成顺路行程</button>
+            </div>
+
+            <div id="recentHistorySection" class="recent-history" hidden>
+              <div class="recent-head">
+                <span>最近规划</span>
+                <button id="viewAllHistoryBtn" type="button" class="text-link">查看全部</button>
+              </div>
+              <div id="recentHistoryList" class="recent-list"></div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- 生成进度 -->
+      <section id="progressBox" class="progress" hidden aria-live="polite">
+        <div class="progress-card">
+          <p class="progress-title">正在规划顺路行程…</p>
+          <ol id="progressSteps" class="progress-steps"></ol>
+          <p id="progressDetail" class="progress-detail"></p>
+          <div class="progress-stage" title="点击可切换下一个旅行粒子图形">
+            <canvas id="progressParticlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 生成结果：紧凑总览 + 双标签「行程时间轴 | 预算与导出」 -->
+      <section id="resultArea" hidden>
+        <div class="result-nav">
+          <button id="backHomeBtn" type="button" class="back-home-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>返回主页</span>
+          </button>
+          <button id="editTripBtn" type="button" class="btn btn-ghost btn-sm">修改条件</button>
+        </div>
+
+        <div class="trip-head">
+          <h2 id="planTitle"></h2>
+          <div id="planDates" class="trip-dates"></div>
+        </div>
+        <div id="overviewTip" class="overview"></div>
+
+        <div id="metricsBanner" class="stats"></div>
+        <div id="fakeNotice" aria-live="polite"></div>
+
+        <!-- 无障碍双标签页栏 -->
+        <div id="resultTabBar" class="result-tabs liq-seg" data-liq-seg role="tablist" aria-label="行程详情视图">
+          <button type="button" role="tab" id="tabBtnItinerary" aria-selected="true" data-rtab="itinerary" tabindex="0">行程时间轴</button>
+          <button type="button" role="tab" id="tabBtnBudget" aria-selected="false" data-rtab="budget" tabindex="-1">预算与导出</button>
+        </div>
+
+        <!-- 大交通详情视图（点击去程/返程时独占展开） -->
+        <div id="intercityDetail" class="intercity-detail" hidden></div>
+
+        <!-- 标签页 1：行程时间轴 -->
+        <div id="panelItinerary" role="tabpanel" aria-labelledby="tabBtnItinerary">
+          <form id="refineForm" class="refine-bar" autocomplete="off">
+            <div class="refine-row">
+              <label for="refineInput" class="sr-only">输入微调要求</label>
+              <textarea id="refineInput" rows="2" placeholder="微调当前行程：如第二天轻松点 / 去掉XX / 加个夜景…" maxlength="400"></textarea>
+              <button id="refineBtn" type="submit" class="btn btn-primary btn-sm">微调</button>
+            </div>
+            <div class="quick-chips refine-chips" id="refineQuickChips">
+              <button type="button" data-refine="day_relaxed">当前天轻松点</button>
+              <button type="button" data-refine="删掉最远的一个景点，减少绕路">删掉最远的点</button>
+              <button type="button" data-refine="加一个适合晚上逛的当地特色街区或夜景">加个夜景街区</button>
+            </div>
+          </form>
+
+          <div id="refineWaitCard" class="refine-wait" role="status" aria-live="polite" hidden>
+            <canvas id="refineParticlesCanvas" class="particles-canvas particles-canvas-sm" aria-hidden="true"></canvas>
+            <div class="refine-wait-text">
+              <b>AI 正在按要求微调行程…</b>
+              <small>重新核验地点与顺路路线，请稍候</small>
+            </div>
+          </div>
+
+          <div id="dayDetailSection">
+            <div class="detail-day-head">
+              <h3 id="detailDayTitle"></h3>
+              <div id="dayMeta" class="day-meta"></div>
+            </div>
+            <div id="dayAlerts"></div>
+            <ol id="timeline" class="timeline"></ol>
+            <div id="dayExtra" class="day-extra"></div>
+          </div>
+        </div>
+
+        <!-- 标签页 2：预算与导出 -->
+        <div id="panelBudget" role="tabpanel" aria-labelledby="tabBtnBudget" hidden>
+          <section class="budget-panel-card">
+            <div id="budgetMeterRoot"></div>
+            <div id="budgetTips" class="budget-tips"></div>
+          </section>
+
+          <section id="budgetFilterMirror" class="budget-filter-mirror" hidden></section>
+
+          <div class="export-bar">
+            <button id="exportIcsBtn" type="button" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+              <span>加入手机日历 (.ics)</span>
+            </button>
+            <button id="printPdfBtn" type="button" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+              <span>打印 / 保存 PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="aigcFooter" class="aigc-footer"></p>
+      </section>
+    </aside>
+
+    <!-- ============ 首屏右侧：热门城市 2×2 Bencho Card Swap 叠卡灵感层 ============ -->
+    <div id="homeCardsOverlay" class="home-cards-overlay" aria-label="热门城市灵感推荐"></div>
+
+    <!-- ============ 右侧：首屏全幅地图底图 / 生成后全幅道路地图区 ============ -->
+    <main class="right-stage">
+      <div class="map-pane">
+        <div id="mapContainer" class="map-box"></div>
+
+        <!-- 左上悬浮：当天/全览视角切换 -->
+        <div class="map-float map-float-top-left" id="mapToggle" hidden>
+          <div class="segmented segmented-map liq-seg" id="mapScopeGroup" data-liq-seg role="group" aria-label="地图视野范围">
+            <button id="btnScopeDay" type="button" class="on" aria-pressed="true">聚焦当天</button>
+            <button id="btnScopeAll" type="button" aria-pressed="false">全览全程</button>
+          </div>
+        </div>
+
+        <!-- 右上悬浮：高德底图风格切换（素雅灰 / 标准街道） -->
+        <div class="map-float map-float-top-right" id="mapStyleToggle" hidden>
+          <div class="segmented segmented-map liq-seg" data-liq-seg role="group" aria-label="地图底图风格">
+            <button type="button" class="on" data-mapstyle="whitesmoke" aria-pressed="true">素雅灰</button>
+            <button type="button" data-mapstyle="normal" aria-pressed="false">街道</button>
+          </div>
+        </div>
+
+        <!-- 顶部居中轻量非阻塞同步胶囊 -->
+        <div id="mapSyncBadge" class="map-sync-badge" role="status" aria-live="polite" hidden>
+          <i class="sync-dot" aria-hidden="true"></i>
+          <span id="mapSyncText">正在匹配真实道路…</span>
+        </div>
+
+        <!-- 左下悬浮：图例 -->
+        <div id="mapLegend" class="map-float map-float-bottom legend" hidden></div>
+
+        <!-- 右下悬浮：地标显隐、回正视野与缩放 -->
+        <div id="mapTools" class="map-float map-float-bottom-right map-tools" role="toolbar" aria-label="地图视角与缩放控制" hidden>
+          <button type="button" id="btnMapLandmarks" class="map-tool-btn is-on" aria-pressed="true" title="隐藏底图建筑与地标" aria-label="隐藏底图建筑与地标">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M16 11h2a2 2 0 0 1 2 2v8"/><path d="M3 21h18"/><path d="M10 7h2"/><path d="M10 11h2"/><path d="M10 15h2"/></svg>
+          </button>
+          <button type="button" id="btnMapFit" class="map-tool-btn" title="回正最佳路线视野" aria-label="回正最佳路线视野">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+          </button>
+          <div class="map-tool-divider" aria-hidden="true"></div>
+          <button type="button" id="btnMapZoomIn" class="map-tool-btn" title="放大地图" aria-label="放大地图">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </button>
+          <button type="button" id="btnMapZoomOut" class="map-tool-btn" title="缩小地图" aria-label="缩小地图">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 接口设置弹窗 -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal modal-settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="settingsTitle">接口设置</h3>
+          <p class="modal-sub">配置将直接保存到本地 .env 文件并立即生效，已配置的密钥留空即保持不变。</p>
+        </div>
+        <button id="closeSettingsXBtn" type="button" class="modal-close-btn" aria-label="关闭接口设置">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="envStatusText" class="env-status-grid" aria-label="当前服务状态"></div>
+
+        <section class="cfg-section" aria-labelledby="cfgLlmHeading">
+          <div id="cfgLlmHeading" class="cfg-section-title">大模型服务</div>
+          <div class="cfg-group">
+            <div class="cfg-row">
+              <label for="cfgLlmKey">API Key</label>
+              <div class="cfg-secret-wrap">
+                <input id="cfgLlmKey" type="password" autocomplete="off" placeholder="请输入大模型 API Key（sk-...）" />
+                <button type="button" class="cfg-eye-btn" data-toggle-secret="cfgLlmKey" aria-pressed="false" aria-label="显示 API Key" title="显示或隐藏密钥">
+                  <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cfg-row-split">
+              <div class="cfg-cell">
+                <label for="cfgLlmUrl">Base URL</label>
+                <input id="cfgLlmUrl" type="text" autocomplete="off" placeholder="https://api.deepseek.com" />
+              </div>
+              <div class="cfg-cell">
+                <label for="cfgLlmModel">模型 ID</label>
+                <input id="cfgLlmModel" type="text" autocomplete="off" placeholder="如 deepseek-flash" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cfg-section" aria-labelledby="cfgMapHeading">
+          <div id="cfgMapHeading" class="cfg-section-title">地图与酒店服务</div>
+          <div class="cfg-group">
+            <div class="cfg-row">
+              <label for="cfgAmapWebKey">高德 Web 服务 Key</label>
+              <div class="cfg-secret-wrap">
+                <input id="cfgAmapWebKey" type="password" autocomplete="off" placeholder="请输入高德 Web 服务 Key" />
+                <button type="button" class="cfg-eye-btn" data-toggle-secret="cfgAmapWebKey" aria-pressed="false" aria-label="显示高德 Web 服务 Key" title="显示或隐藏密钥">
+                  <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cfg-row-split cfg-row-split-even">
+              <div class="cfg-cell">
+                <label for="cfgAmapJsKey">高德 JS API Key</label>
+                <div class="cfg-secret-wrap">
+                  <input id="cfgAmapJsKey" type="password" autocomplete="off" placeholder="请输入高德 JS API Key" />
+                  <button type="button" class="cfg-eye-btn" data-toggle-secret="cfgAmapJsKey" aria-pressed="false" aria-label="显示高德 JS API Key" title="显示或隐藏密钥">
+                    <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="cfg-cell">
+                <label for="cfgAmapJsSecret">JS 安全密钥</label>
+                <div class="cfg-secret-wrap">
+                  <input id="cfgAmapJsSecret" type="password" autocomplete="off" placeholder="请输入配对安全密钥" />
+                  <button type="button" class="cfg-eye-btn" data-toggle-secret="cfgAmapJsSecret" aria-pressed="false" aria-label="显示 JS 安全密钥" title="显示或隐藏密钥">
+                    <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="cfg-row">
+              <label for="cfgRollinggoKey">RollingGo 酒店 Key<em class="cfg-opt-tag">可选</em></label>
+              <div class="cfg-secret-wrap">
+                <input id="cfgRollinggoKey" type="password" autocomplete="off" placeholder="可选，开启酒店实时含税价" />
+                <button type="button" class="cfg-eye-btn" data-toggle-secret="cfgRollinggoKey" aria-pressed="false" aria-label="显示 RollingGo 酒店 Key" title="显示或隐藏密钥">
+                  <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-actions modal-actions-split">
+        <a id="configGuideLink" class="cfg-guide-link"
+           href="https://gitee.com/wuchuanlei310/travel-planning-assistant#api-%E9%85%8D%E7%BD%AE%E6%95%99%E7%A8%8B"
+           target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+          <span>查看配置教程</span>
+          <svg class="cfg-guide-ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <div class="modal-actions-right">
+          <button id="closeSettingsBtn" type="button" class="btn btn-ghost">取消</button>
+          <button id="saveSettingsBtn" type="button" class="btn btn-primary">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 历史记录弹窗 -->
+  <div id="historyModal" class="modal-backdrop">
+    <div class="modal modal-history" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="historyTitle">历史规划记录</h3>
+          <p class="modal-sub">保存在本地数据库，点击即可恢复完整行程与路线，不消耗接口额度。</p>
+        </div>
+        <button id="closeHistoryBtn" type="button" class="modal-close-btn" aria-label="关闭历史记录">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <div class="modal-actions modal-actions-split">
+        <button id="clearHistoryBtn" type="button" class="btn btn-ghost btn-danger-text" hidden>清空全部</button>
+        <button id="closeHistoryFooterBtn" type="button" class="btn btn-outline">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple 风格顶层浮动下拉菜单（供游玩天数 / 出行人数共用） -->
+  <div id="appleSelectMenu" class="apple-select-menu" role="listbox" tabindex="-1" hidden></div>
+
+  <!-- 酒店实时比价直达浮层 -->
+  <div id="hotelLivePriceMenu" class="hotel-live-menu" role="menu" hidden></div>
+
+  <!-- 规划示例 Apple 轻毛玻璃下拉菜单 -->
+  <div id="showcasePopover" class="showcase-popover" role="menu" aria-label="精选规划示例" hidden>
+    <div class="showcase-pop-head">
+      <div>
+        <div class="showcase-pop-title">精选规划示例</div>
+        <div class="showcase-pop-sub">无需部署配置，点击即体验完整顺路行程与路线</div>
+      </div>
+    </div>
+    <div id="showcasePopoverList" class="showcase-pop-list"></div>
+    <div class="showcase-pop-foot">支持切天、换班次、换酒店、调序、预算明细与导出</div>
+  </div>
+
+  <!-- 纯静态演示模式友好引导弹窗 -->
+  <div id="staticNoticeModal" class="modal-backdrop">
+    <div class="modal modal-static-notice" role="dialog" aria-modal="true" aria-labelledby="staticNoticeTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="staticNoticeTitle">当前为在线静态展示版</h3>
+          <p id="staticNoticeDesc" class="modal-sub">GitHub Pages 静态演示环境未连接后端大模型与实时接口。</p>
+        </div>
+        <button id="closeStaticNoticeXBtn" type="button" class="modal-close-btn" aria-label="关闭提示">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="static-notice-body">
+        <p class="static-notice-lead">你可以直接打开以下 3 份真实生成并经高德核验的完整行程，交互体验路线重排、大交通切班次、酒店比价切换、学生优惠、预算与路书导出；或前往项目主页按教程本地运行完整版。</p>
+        <div id="staticNoticeExamples" class="static-notice-examples"></div>
+      </div>
+      <div class="modal-actions modal-actions-split">
+        <a id="staticNoticeRepoLink" class="cfg-guide-link"
+           href="https://gitee.com/wuchuanlei310/travel-planning-assistant"
+           target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>前往项目主页部署完整版</span>
+          <svg class="cfg-guide-ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button id="closeStaticNoticeBtn" type="button" class="btn btn-primary">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 打印 / 导出 PDF 专用完整行程单（仅 @media print 显示，所有入口一致） -->
+  <article id="printSheet" class="print-sheet" aria-hidden="true"></article>
+
+  <script src="static/liquid_ui.js?v=47"></script>
+  <script src="static/particles_loader.js?v=42"></script>
+  <script src="static/home_cards_data.js?v=42"></script>
+  <script src="static/home_cards.js?v=42"></script>
+  <script src="static/showcase_config.js?v=1"></script>
+  <script src="static/showcase_plans.js?v=1"></script>
+  <script src="static/app.js?v=73"></script>
+  <script src="static/landing.js?v=6"></script>
+</body>
+</html>
