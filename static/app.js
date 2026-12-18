@@ -629,6 +629,14 @@ function refreshHomeMapCityCollision() {
     }
 
     placed.push({ x: pt.x, y: pt.y });
+    if (!document.body.classList.contains("in-landing")) {
+      const avatarImg = el.querySelector(".mcb-avatar");
+      if (avatarImg && avatarImg.dataset.src && avatarImg.dataset.loaded !== "1") {
+        avatarImg.src = avatarImg.dataset.src;
+        avatarImg.dataset.loaded = "1";
+        avatarImg.removeAttribute("data-src");
+      }
+    }
     marker.show();
     const isActive = card.id === activeHomeCityId || card.id === selectedHomeCityId;
     el.classList.toggle("is-active", isActive);
@@ -650,10 +658,11 @@ function renderHomeMapCityBadges() {
     btn.type = "button";
     btn.className = "map-city-badge";
     btn.setAttribute("aria-label", `${card.city}：点击查看城市特色海报`);
+    const thumbSrc = card.thumb || card.image;
     btn.innerHTML =
       `<span class="mcb-avatar-wrap" style="background:${card.fallbackGradient || "#ffffff"}">` +
         `<i class="mcb-ring" aria-hidden="true"></i>` +
-        `<img class="mcb-avatar" src="${esc(card.image)}" alt="${esc(card.city)}" loading="lazy" decoding="async" />` +
+        `<img class="mcb-avatar" data-src="${esc(thumbSrc)}" alt="${esc(card.city)}" loading="lazy" decoding="async" />` +
       `</span>` +
       `<span class="mcb-label">${esc(card.city)}</span>`;
 
@@ -769,8 +778,10 @@ function applyHomeCardDestination(card) {
 function initHomeCardsDeck() {
   const overlay = document.getElementById("homeCardsOverlay");
   if (!overlay || !window.HomeCardsDeck) return;
+  const inLanding = document.body.classList.contains("in-landing");
   window.HomeCardsDeck.mount(overlay, {
     autoplay: true,
+    paused: inLanding,
     onSelectDestination: (card) => applyHomeCardDestination(card),
     onCardFocus: (card) => setActiveHomeMapCity(card),
     onSound: (type) => {
@@ -778,19 +789,18 @@ function initHomeCardsDeck() {
       else if (type === "tap") window.LiquidUI?.playSound?.("tap");
     },
   });
-  if (document.body.classList.contains("in-landing")) {
-    window.HomeCardsDeck.pause();
-  }
 }
 
 window.enterPlannerFromLanding = function enterPlannerFromLanding(cityCard = null) {
   if (!currentPlan && !document.body.classList.contains("has-plan")) {
     setHomeCardsVisible(true);
+    refreshHomeMapCityCollision();
   }
   if (amapInstance) {
     setTimeout(() => {
       try {
         amapInstance.resize();
+        refreshHomeMapCityCollision();
       } catch (_) {}
     }, 60);
   }

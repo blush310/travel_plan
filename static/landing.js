@@ -19,7 +19,8 @@
       description:
         "川西高原深处的海子山群峰矗立，澄澈冰川湖泊在阳光下泛出清冽青蓝，公路蜿蜒穿过苍茫山谷，每一步都是川藏线上的旷野诗意。",
       highlights: ["海子山", "稻城亚丁", "理塘草原"],
-      image: "static/landing/hero-2.jpg?v=3",
+      image: "static/landing/hero-2.webp?v=4",
+      thumb: "static/landing/thumbs/hero-2.webp?v=4",
     },
     {
       id: "xuancheng",
@@ -33,7 +34,8 @@
       description:
         "清晨薄雾浮在碧绿江面，孤舟划开淡淡水纹，沿岸徽派屋檐静立苍翠山峦之下，仿佛走入李白笔下“桃花潭水深千尺”的江南水墨。",
       highlights: ["桃花潭", "查济古村", "敬亭山"],
-      image: "static/landing/hero-1.jpg?v=3",
+      image: "static/landing/hero-1.webp?v=4",
+      thumb: "static/landing/thumbs/hero-1.webp?v=4",
     },
     {
       id: "jiuzhaigou",
@@ -47,7 +49,8 @@
       description:
         "海拔三千余米的长海被原始针叶林环抱，远方雪峰倒映在孔雀蓝的冰川湖面，四季流转出截然不同的高饱和自然色彩。",
       highlights: ["长海", "五花海", "诺日朗瀑布"],
-      image: "static/landing/hero-3.jpg?v=3",
+      image: "static/landing/hero-3.webp?v=4",
+      thumb: "static/landing/thumbs/hero-3.webp?v=4",
     },
     {
       id: "zhangjiajie",
@@ -61,7 +64,8 @@
       description:
         "亿万年流水剥蚀出拔地而起的石英砂岩峰柱，峰顶古松盘踞、林间烟岚浮动，站在黄石寨极目远眺尽是天地雄浑气象。",
       highlights: ["武陵源", "天门山", "袁家界"],
-      image: "static/landing/hero-4.jpg?v=3",
+      image: "static/landing/hero-4.webp?v=4",
+      thumb: "static/landing/thumbs/hero-4.webp?v=4",
     },
     {
       id: "beijing",
@@ -75,7 +79,8 @@
       description:
         "晴朗午后的护城河水平如镜，九梁十八柱的角楼倒映在澄澈蓝天之下。穿过红墙槐荫、胡同四合院与景山落日，古都的庄严与松弛并行不悖。",
       highlights: ["故宫博物院", "景山公园", "什刹海胡同"],
-      image: "static/landing/gallery-beijing.jpg?v=3",
+      image: "static/landing/gallery-beijing.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-beijing.webp?v=4",
     },
     {
       id: "huangshan",
@@ -89,7 +94,8 @@
       description:
         "五岳归来不看山，黄山归来不看岳。晨间山谷蒸腾起浩渺云雾，苍劲黄山松探出花岗峭壁，云散云聚间尽是东方山水的留白意境。",
       highlights: ["迎客松", "光明顶", "西海大峡谷"],
-      image: "static/landing/gallery-huangshan.jpg?v=3",
+      image: "static/landing/gallery-huangshan.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-huangshan.webp?v=4",
     },
     {
       id: "hangzhou",
@@ -103,7 +109,8 @@
       description:
         "三面云山一面城，傍晚时分沿苏堤或集贤亭看暮色一点点染红云际。远山如眉、画舫微晃，转身还能步入茶香清冽的龙井山坞。",
       highlights: ["西湖十景", "雷峰塔", "九溪烟树"],
-      image: "static/landing/gallery-hangzhou.jpg?v=3",
+      image: "static/landing/gallery-hangzhou.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-hangzhou.webp?v=4",
     },
     {
       id: "lhasa",
@@ -117,7 +124,8 @@
       description:
         "海拔三千六百米的日光城里，红白宫阙依玛布日山层叠而起。清晨绕八廓街听诵声与酥油茶香，在稀薄清冽的空气里感受时间的宽广。",
       highlights: ["布达拉宫", "大昭寺", "八廓街"],
-      image: "static/landing/gallery-lhasa.jpg?v=3",
+      image: "static/landing/gallery-lhasa.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-lhasa.webp?v=4",
     },
     {
       id: "xining",
@@ -131,7 +139,8 @@
       description:
         "翻越日月山垭口，一片如海般深邃的湛蓝豁然展开。湖岸铺满青草与碎石，远山在浮云下连绵舒展，适合一场不赶时间的环湖慢旅。",
       highlights: ["青海湖", "茶卡盐湖", "塔尔寺"],
-      image: "static/landing/gallery-xining.jpg?v=3",
+      image: "static/landing/gallery-xining.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-xining.webp?v=4",
     },
     {
       id: "jiaxing",
@@ -145,7 +154,8 @@
       description:
         "清晨尚未喧嚣的乌镇西栅，临水美人靠与老木栈道在淡青色河面投下细密倒影。一碗滚烫羊肉面配一场绵软微雨，便读懂江南筋骨。",
       highlights: ["乌镇西栅", "南湖红船", "月河老街"],
-      image: "static/landing/gallery-jiaxing.jpg?v=3",
+      image: "static/landing/gallery-jiaxing.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-jiaxing.webp?v=4",
     },
     {
       id: "lijiang",
@@ -159,7 +169,8 @@
       description:
         "夜幕低垂时，狮子山麓层层叠叠的纳西民居亮起暖金色灯火。白日看雪山云影倒映黑龙潭，入夜伴流水穿巷，松弛而丰沛。",
       highlights: ["丽江古城", "玉龙雪山", "束河古镇"],
-      image: "static/landing/gallery-lijiang.jpg?v=3",
+      image: "static/landing/gallery-lijiang.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-lijiang.webp?v=4",
     },
     {
       id: "xian",
@@ -173,7 +184,8 @@
       description:
         "十三朝古都的厚重不必喧哗——仰望大雁塔沉稳利落的砖木檐角，再骑车绕明城墙听暮鼓钟声、去洒金桥寻一口地道碳水烟火。",
       highlights: ["大雁塔", "西安城墙", "陕西历史博物馆"],
-      image: "static/landing/gallery-xian.jpg?v=3",
+      image: "static/landing/gallery-xian.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-xian.webp?v=4",
     },
     {
       id: "suzhou",
@@ -187,7 +199,8 @@
       description:
         "水陆并行、河街相邻，苏州把东方园林与水乡烟火揉得恰到好处。上午在拙政园听雨赏窗景，午后去同里或平江路乘舟慢摇。",
       highlights: ["拙政园", "同里古镇", "平江路"],
-      image: "static/landing/gallery-suzhou.jpg?v=3",
+      image: "static/landing/gallery-suzhou.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-suzhou.webp?v=4",
     },
     {
       id: "dalian",
@@ -201,7 +214,8 @@
       description:
         "沿滨海路木栈道一路看山海相拥，跨海大桥在雾岚中划出柔和弧线。坐一趟有轨电车穿过老街，吹着微咸海风感受北国海城的清爽。",
       highlights: ["星海广场", "滨海路栈道", "渔人码头"],
-      image: "static/landing/gallery-dalian.jpg?v=3",
+      image: "static/landing/gallery-dalian.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-dalian.webp?v=4",
     },
     {
       id: "guilin",
@@ -215,7 +229,8 @@
       description:
         "除了甲天下的漓江峰林，桂林深山还藏着壮瑶先民耕耘数百年的龙脊梯田。春如明镜、秋若金浪，每一道等高线都长在云雾之中。",
       highlights: ["漓江兴坪", "龙脊梯田", "遇龙河"],
-      image: "static/landing/gallery-guilin.jpg?v=3",
+      image: "static/landing/gallery-guilin.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-guilin.webp?v=4",
     },
     {
       id: "datong",
@@ -229,7 +244,8 @@
       description:
         "嵌于恒山金龙峡西侧峭壁之间的悬空寺，以数根铁杉木柱凌空承托四十余间殿宇，千年风霜犹存，尽显古代工匠的惊险奇思。",
       highlights: ["悬空寺", "云冈石窟", "大同古城"],
-      image: "static/landing/gallery-datong.jpg?v=3",
+      image: "static/landing/gallery-datong.webp?v=4",
+      thumb: "static/landing/thumbs/gallery-datong.webp?v=4",
     },
   ];
 
@@ -300,15 +316,41 @@
     return d;
   }
 
+  const preloadedUrls = new Set();
+
+  function scheduleIdle(fn) {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => fn(), { timeout: 1500 });
+    } else {
+      window.setTimeout(fn, 600);
+    }
+  }
+
+  function preloadImageUrl(url) {
+    if (!url || preloadedUrls.has(url)) return;
+    preloadedUrls.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+  }
+
   function preloadNeighbors(centerIdx) {
     const len = LANDING_CARDS.length;
-    [-2, -1, 1, 2].forEach((offset) => {
+    [-1, 1].forEach((offset) => {
       const card = LANDING_CARDS[modIndex(centerIdx + offset, len)];
-      if (card) {
-        const img = new Image();
-        img.src = card.image;
-      }
+      if (card) preloadImageUrl(card.image);
     });
+  }
+
+  function hydrateSlideImage(slideEl, eager) {
+    const img = slideEl?.querySelector(".lp-c-img");
+    if (!img || img.dataset.loaded === "1") return;
+    const src = img.dataset.src;
+    if (!src) return;
+    img.loading = eager ? "eager" : "lazy";
+    img.src = src;
+    img.dataset.loaded = "1";
+    img.removeAttribute("data-src");
   }
 
   /* ---------------- 双缓冲全屏背景联动 ---------------- */
@@ -348,7 +390,7 @@
         loader.src = card.image;
       }
     }
-    preloadNeighbors(centerIdx);
+    scheduleIdle(() => preloadNeighbors(centerIdx));
   }
 
   /* ---------------- 底部横向 3D 弧形布局引擎 ---------------- */
@@ -371,6 +413,10 @@
       const el = slideEls[i];
       const d = wrapDiff(i, pos, len);
       const absD = Math.abs(d);
+
+      if (absD <= 4.5) {
+        hydrateSlideImage(el, absD <= 3.7);
+      }
 
       if (absD > 3.7) {
         el.style.visibility = "hidden";
@@ -478,11 +524,17 @@
   /* ---------------- 渲染横向 3D 卡片 ---------------- */
   function renderSlides() {
     if (!stageEl) return;
-    stageEl.innerHTML = LANDING_CARDS.map(
-      (card, i) => `
+    const len = LANDING_CARDS.length;
+    stageEl.innerHTML = LANDING_CARDS.map((card, i) => {
+      const thumbSrc = card.thumb || card.image;
+      const isInitial = i <= 3 || i >= len - 3;
+      const imgAttr = isInitial
+        ? `src="${thumbSrc}" loading="eager" data-loaded="1"`
+        : `data-src="${thumbSrc}" loading="lazy"`;
+      return `
         <article class="lp-c-slide" data-idx="${i}" role="button" tabindex="0"
                  aria-label="${escHtml(card.city)} · ${escHtml(card.spot)}">
-          <img class="lp-c-img" src="${card.image}" alt="${escHtml(card.city)} ${escHtml(card.spot)}" loading="${i < 5 || i > 13 ? "eager" : "lazy"}" decoding="async" />
+          <img class="lp-c-img" ${imgAttr} alt="${escHtml(card.city)} ${escHtml(card.spot)}" decoding="async" />
           <div class="lp-c-scrim" aria-hidden="true"></div>
           <span class="lp-c-theme">${escHtml(card.theme)}</span>
           <span class="lp-c-zoom" title="查看高清大图" aria-hidden="true">${SVG_ZOOM}</span>
@@ -494,8 +546,8 @@
             <p class="lp-c-feat">${escHtml(card.shortFeature)}</p>
           </div>
         </article>
-      `
-    ).join("");
+      `;
+    }).join("");
     slideEls = Array.from(stageEl.querySelectorAll(".lp-c-slide"));
   }
 
@@ -659,7 +711,12 @@
     const hlEl = document.getElementById("lpLbHighlights");
     const counterEl = document.getElementById("lpLbCounter");
 
+    const mediaEl = lightboxEl.querySelector(".lp-lb-media");
+    if (mediaEl && card.thumb) {
+      mediaEl.style.background = `center / cover no-repeat url("${card.thumb}"), #0f172a`;
+    }
     if (imgEl) {
+      imgEl.decoding = "async";
       imgEl.src = card.image;
       imgEl.alt = `${card.city} · ${card.spot}`;
     }
@@ -678,6 +735,7 @@
     if (wasHidden) {
       document.getElementById("lpLbPlanBtn")?.focus({ preventScroll: true });
     }
+    scheduleIdle(() => preloadNeighbors(lbIndex));
   }
 
   function closeLightbox() {
@@ -799,13 +857,15 @@
     if (!rootEl || !stageEl) return;
 
     bgLayers = Array.from(rootEl.querySelectorAll(".lp-bg-layer"));
-    if (bgLayers[0]) {
-      const firstImg = bgLayers[0].querySelector("img");
-      if (firstImg) {
-        firstImg.src = LANDING_CARDS[0].image;
-        firstImg.alt = `${LANDING_CARDS[0].city} · ${LANDING_CARDS[0].spot}`;
+    const firstCard = LANDING_CARDS[0];
+    const firstImg = bgLayers[0]?.querySelector("img") || null;
+    if (firstImg && firstCard) {
+      if (firstImg.getAttribute("src") !== firstCard.image) {
+        firstImg.src = firstCard.image;
       }
-      currentBgSrc = LANDING_CARDS[0].image;
+      firstImg.alt = `${firstCard.city} · ${firstCard.spot}`;
+      currentBgSrc = firstCard.image;
+      preloadedUrls.add(firstCard.image);
     }
 
     renderSlides();
@@ -825,7 +885,13 @@
     document.addEventListener("visibilitychange", syncAutoplay);
 
     if (isOpen()) {
-      preloadNeighbors(0);
+      const queueInitialPreload = () => scheduleIdle(() => preloadNeighbors(0));
+      if (!firstImg || firstImg.complete) {
+        queueInitialPreload();
+      } else {
+        firstImg.addEventListener("load", queueInitialPreload, { once: true });
+        firstImg.addEventListener("error", queueInitialPreload, { once: true });
+      }
       syncAutoplay();
     }
   }

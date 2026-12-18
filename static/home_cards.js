@@ -151,6 +151,17 @@
   /* ====================================================================== */
   /* 纵向弧形轨道布局计算与 rAF 引擎                                       */
   /* ====================================================================== */
+  function hydrateSlideImage(slideEl, eager) {
+    const img = slideEl?.querySelector(".hc-slide-img");
+    if (!img || img.dataset.loaded === "1") return;
+    const src = img.dataset.src;
+    if (!src) return;
+    img.loading = eager ? "eager" : "lazy";
+    img.src = src;
+    img.dataset.loaded = "1";
+    img.removeAttribute("data-src");
+  }
+
   function layoutSlides() {
     const len = state.cards.length;
     if (!len || !state.slides.length) return;
@@ -173,6 +184,10 @@
       const el = state.slides[i];
       const d = wrapDiff(i, state.pos, len);
       const absD = Math.abs(d);
+
+      if (!state.paused && absD <= 5.0) {
+        hydrateSlideImage(el, absD <= 3.65);
+      }
 
       if (absD > 3.65) {
         el.style.visibility = "hidden";
@@ -318,7 +333,12 @@
     if (!card) return;
 
     const media = box.querySelector(".hc-modal-media");
-    if (media) media.style.background = card.fallbackGradient || "#1e293b";
+    if (media) {
+      const fallback = card.fallbackGradient || "#1e293b";
+      media.style.background = card.thumb
+        ? `center / cover no-repeat url("${card.thumb}"), ${fallback}`
+        : fallback;
+    }
 
     const img = box.querySelector(".hc-modal-img");
     if (img) {
@@ -392,8 +412,9 @@
     el.setAttribute("data-idx", String(idx));
     el.setAttribute("aria-label", `${card.city}：${card.shortFeature}，点击放大查看城市特色`);
     el.style.background = card.fallbackGradient || "#1e293b";
+    const thumbSrc = card.thumb || card.image;
     el.innerHTML =
-      `<img class="hc-slide-img" src="${escapeHtml(card.image)}" alt="${escapeHtml(card.city)}风景" loading="eager" decoding="async" />` +
+      `<img class="hc-slide-img" data-src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(card.city)}风景" loading="lazy" decoding="async" />` +
       '<div class="hc-slide-scrim"></div>' +
       `<span class="hc-slide-theme">${escapeHtml(card.theme)}</span>` +
       `<span class="hc-slide-zoom" aria-hidden="true">${SVG_ZOOM}</span>` +
@@ -594,7 +615,8 @@
 
     state.container = containerEl;
     state.cards = cards;
-    state.options = Object.assign({ autoplay: true }, options);
+    state.options = Object.assign({ autoplay: true, paused: false }, options);
+    state.paused = Boolean(state.options.paused);
     state.pos = 0;
     state.targetPos = 0;
     state.lastCenterIdx = 0;

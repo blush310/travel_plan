@@ -19,7 +19,8 @@
       description:
         "晨钟暮鼓环绕明城墙根，大雁塔檐铃轻响、回民街热气腾腾，历史厚重与市井烟火在此无缝相逢。",
       highlights: ["大雁塔", "西安城墙", "兵马俑"],
-      image: "static/cards/xian.jpg?v=42",
+      image: "static/cards/xian.webp?v=43",
+      thumb: "static/cards/thumbs/xian.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #cbb397 0%, #8c6a4a 100%)",
     },
     {
@@ -33,7 +34,8 @@
       description:
         "遥望博格达峰终年皑皑白雪，天山天池碧波映着云杉林海，大巴扎的驼铃与烤包子香气飘满街巷。",
       highlights: ["天山天池", "国际大巴扎", "南山牧场"],
-      image: "static/cards/urumqi.jpg?v=42",
+      image: "static/cards/urumqi.webp?v=43",
+      thumb: "static/cards/thumbs/urumqi.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9db8d4 0%, #4b6c8f 100%)",
     },
     {
@@ -47,7 +49,8 @@
       description:
         "三面云山一面城，骑行苏堤听风过荷塘，转入九溪茶园吸一口清冽松香，四季皆如江南淡墨画卷。",
       highlights: ["西湖", "灵隐寺", "九溪烟树"],
-      image: "static/cards/hangzhou.jpg?v=42",
+      image: "static/cards/hangzhou.webp?v=43",
+      thumb: "static/cards/thumbs/hangzhou.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9fbdb6 0%, #567d75 100%)",
     },
     {
@@ -61,7 +64,8 @@
       description:
         "九曲莫尔格勒河绕过无垠绿野，牛羊散落在绵延山丘之间，黄昏时额尔古纳湿地染成金色油画。",
       highlights: ["莫尔格勒河", "额尔古纳湿地", "满洲里"],
-      image: "static/cards/hulunbuir.jpg?v=42",
+      image: "static/cards/hulunbuir.webp?v=43",
+      thumb: "static/cards/thumbs/hulunbuir.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9fc2a2 0%, #4f7854 100%)",
     },
     {
@@ -75,7 +79,8 @@
       description:
         "左手外滩百年老建筑、右手陆家嘴玻璃森林，钻进武康路与安福路梧桐树影，咖啡香里藏着海派摩登。",
       highlights: ["外滩", "陆家嘴", "武康路"],
-      image: "static/cards/shanghai.jpg?v=42",
+      image: "static/cards/shanghai.webp?v=43",
+      thumb: "static/cards/thumbs/shanghai.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9fb3c9 0%, #4c6482 100%)",
     },
     {
@@ -89,7 +94,8 @@
       description:
         "依山叠筑的吊脚楼、穿楼而过的轻轨与两江交汇的璀璨夜色，每走一条梯坎都是立体折叠的江湖。",
       highlights: ["洪崖洞", "李子坝", "解放碑"],
-      image: "static/cards/chongqing.jpg?v=42",
+      image: "static/cards/chongqing.webp?v=43",
+      thumb: "static/cards/thumbs/chongqing.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #cf9a79 0%, #7d482b 100%)",
     },
     {
@@ -103,7 +109,8 @@
       description:
         "群峰环抱一汪湛蓝高冷的天池碧水，瀑布从火山崖壁飞泻而下，夏听林涛松风、冬赏茫茫林海雾凇。",
       highlights: ["长白山天池", "长白瀑布", "绿渊潭"],
-      image: "static/cards/changbaishan.jpg?v=42",
+      image: "static/cards/changbaishan.webp?v=43",
+      thumb: "static/cards/thumbs/changbaishan.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #8fb2d4 0%, #3d638a 100%)",
     },
     {
@@ -117,7 +124,8 @@
       description:
         "海拔三千六百米的澄澈蓝天下，红白宫殿静卧玛布日山，阳光与酥油茶香一路伴着转经筒缓缓流淌。",
       highlights: ["布达拉宫", "大昭寺", "八廓街"],
-      image: "static/cards/lhasa.jpg?v=42",
+      image: "static/cards/lhasa.webp?v=43",
+      thumb: "static/cards/thumbs/lhasa.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9bb8d6 0%, #496c91 100%)",
     },
     {
@@ -131,7 +139,8 @@
       description:
         "登上象山守候城市灯火次第亮起，穿过温柔的老巷书屋与温泉山雾，在热气腾腾的夜市中读懂宝岛温情。",
       highlights: ["台北101", "淡水落日", "象山步道"],
-      image: "static/cards/taipei.jpg?v=42",
+      image: "static/cards/taipei.webp?v=43",
+      thumb: "static/cards/thumbs/taipei.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #a8b7cc 0%, #526785 100%)",
     },
     {
@@ -145,7 +154,8 @@
       description:
         "左手苍山流云、右手洱海粼粼波光，沿生态廊道吹着微凉山风慢骑，在白族古村发呆一整天也不嫌久。",
       highlights: ["洱海", "崇圣寺三塔", "喜洲古镇"],
-      image: "static/cards/dali.jpg?v=42",
+      image: "static/cards/dali.webp?v=43",
+      thumb: "static/cards/thumbs/dali.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #a6b7d1 0%, #5a6d91 100%)",
     },
     {
@@ -159,7 +169,8 @@
       description:
         "北魏凿山成佛的雄浑气象凝于武州山崖，恒山绝壁间悬空寺飞檐凌空，一碗热腾腾刀削面熨帖塞外清风。",
       highlights: ["云冈石窟", "悬空寺", "大同古城"],
-      image: "static/cards/datong.jpg?v=42",
+      image: "static/cards/datong.webp?v=43",
+      thumb: "static/cards/thumbs/datong.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #c6a98a 0%, #7d5b3b 100%)",
     },
     {
@@ -173,7 +184,8 @@
       description:
         "作为青藏高原东门户，夏有油菜花海与青海湖湛蓝交映，塔尔寺酥油花与飘扬经幡尽显高原澄净。",
       highlights: ["青海湖", "塔尔寺", "日月山"],
-      image: "static/cards/xining.jpg?v=42",
+      image: "static/cards/xining.webp?v=43",
+      thumb: "static/cards/thumbs/xining.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #98bbd4 0%, #466f8c 100%)",
     },
     {
@@ -187,7 +199,8 @@
       description:
         "从故宫角楼的晨光到景山万春亭的落日余晖，既有礼序森严的皇城气象，也有树影婆娑的老胡同铃响。",
       highlights: ["故宫", "天坛", "颐和园"],
-      image: "static/cards/beijing.jpg?v=42",
+      image: "static/cards/beijing.webp?v=43",
+      thumb: "static/cards/thumbs/beijing.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #c98f86 0%, #7f443c 100%)",
     },
     {
@@ -201,7 +214,8 @@
       description:
         "大政殿十王亭在碧空下庄重肃穆，红墙映雪极具关东神韵，走出宫门便是热辣实在的老边饺子与鸡架江湖。",
       highlights: ["沈阳故宫", "张学良旧居", "中街"],
-      image: "static/cards/shenyang.jpg?v=42",
+      image: "static/cards/shenyang.webp?v=43",
+      thumb: "static/cards/thumbs/shenyang.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #cb9b8d 0%, #834b3c 100%)",
     },
     {
@@ -215,7 +229,8 @@
       description:
         "清晨守候玉龙雪山第一缕日照金山，午后循着雪水穿流大研古城的石板街巷，时光仿佛也跟着停驻。",
       highlights: ["玉龙雪山", "丽江古城", "束河古镇"],
-      image: "static/cards/lijiang.jpg?v=42",
+      image: "static/cards/lijiang.webp?v=43",
+      thumb: "static/cards/thumbs/lijiang.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9eb4ca 0%, #526882 100%)",
     },
     {
@@ -229,7 +244,8 @@
       description:
         "青翠峰林如春笋拔地而起，遇龙河竹筏缓缓划开碧波，山岚未散时水岸村落恰似桃花源。",
       highlights: ["漓江", "遇龙河", "象鼻山"],
-      image: "static/cards/guilin.jpg?v=42",
+      image: "static/cards/guilin.webp?v=43",
+      thumb: "static/cards/thumbs/guilin.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9cbeaa 0%, #4d735b 100%)",
     },
     {
@@ -243,7 +259,8 @@
       description:
         "翠微拱桥托起南明河上的甲秀楼，群山绿树拥抱着凉爽夏夜，一锅酸香浓郁的凯里酸汤鱼治愈旅途。",
       highlights: ["甲秀楼", "青岩古镇", "黔灵山"],
-      image: "static/cards/guiyang.jpg?v=42",
+      image: "static/cards/guiyang.webp?v=43",
+      thumb: "static/cards/thumbs/guiyang.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9abaa8 0%, #486e5a 100%)",
     },
     {
@@ -257,7 +274,8 @@
       description:
         "海河蜿蜒串起百年洋楼与霓虹摩天轮，在五大道骑车看红砖小院，听一段地道相声再吃套热乎煎饼果子。",
       highlights: ["天津之眼", "五大道", "意式风情区"],
-      image: "static/cards/tianjin.jpg?v=42",
+      image: "static/cards/tianjin.webp?v=43",
+      thumb: "static/cards/thumbs/tianjin.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #a7b8c9 0%, #50657b 100%)",
     },
     {
@@ -271,7 +289,8 @@
       description:
         "洋葱头穹顶在雪花里格外浪漫，踏着中央大街百年面包石咬一口热红肠与冰棍，感受北国热烈冬韵。",
       highlights: ["圣索菲亚教堂", "中央大街", "松花江"],
-      image: "static/cards/harbin.jpg?v=42",
+      image: "static/cards/harbin.webp?v=43",
+      thumb: "static/cards/thumbs/harbin.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #a7b8c9 0%, #53687e 100%)",
     },
     {
@@ -285,7 +304,8 @@
       description:
         "乘百年叮叮车穿梭中环摩天楼宇，坐天星小轮横渡维多利亚港，在太平山顶俯瞰山海交织的流光都市。",
       highlights: ["维多利亚港", "太平山顶", "星光大道"],
-      image: "static/cards/hongkong.jpg?v=42",
+      image: "static/cards/hongkong.webp?v=43",
+      thumb: "static/cards/thumbs/hongkong.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #92adc8 0%, #3d5675 100%)",
     },
     {
@@ -299,7 +319,8 @@
       description:
         "早起看竹林里憨态可掬的大熊猫，午后在百年茶馆泡一碗花茶摆龙门阵，把日子过成最松弛的慢节奏。",
       highlights: ["宽窄巷子", "熊猫基地", "锦里"],
-      image: "static/cards/chengdu.jpg?v=42",
+      image: "static/cards/chengdu.webp?v=43",
+      thumb: "static/cards/thumbs/chengdu.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #cbb096 0%, #86593b 100%)",
     },
     {
@@ -313,7 +334,8 @@
       description:
         "踩在细腻银白沙滩迎着暖风看潮起潮落，潜入透明果冻海与珊瑚礁，在椰梦长廊守住一整晚金色落日。",
       highlights: ["亚龙湾", "蜈支洲岛", "椰梦长廊"],
-      image: "static/cards/sanya.jpg?v=42",
+      image: "static/cards/sanya.webp?v=43",
+      thumb: "static/cards/thumbs/sanya.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #95c2d1 0%, #447a91 100%)",
     },
     {
@@ -327,7 +349,8 @@
       description:
         "登滕王高阁俯瞰赣江浩渺水天，耳畔犹响「落霞与孤鹜齐飞」的千古名句，清晨一碗拌粉配瓦罐汤最地道。",
       highlights: ["滕王阁", "赣江秋水", "八一广场"],
-      image: "static/cards/nanchang.jpg?v=42",
+      image: "static/cards/nanchang.webp?v=43",
+      thumb: "static/cards/thumbs/nanchang.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #baa89a 0%, #735c4b 100%)",
     },
     {
@@ -341,7 +364,8 @@
       description:
         "斑驳老洋房藏在三角梅深处，环岛路海浪拍岸，避风坞的日落把整片海湾染成温暖珊瑚色。",
       highlights: ["鼓浪屿", "环岛路", "沙坡尾"],
-      image: "static/cards/xiamen.jpg?v=42",
+      image: "static/cards/xiamen.webp?v=43",
+      thumb: "static/cards/thumbs/xiamen.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #d1a39f 0%, #8b534e 100%)",
     },
     {
@@ -355,7 +379,8 @@
       description:
         "巍峨贺兰山挡住北风画出稻田绿洲，黄河大拐弯与腾格里沙海同框，西夏王陵静默诉说着苍茫往事。",
       highlights: ["贺兰山岩画", "沙坡头", "镇北堡"],
-      image: "static/cards/yinchuan.jpg?v=42",
+      image: "static/cards/yinchuan.webp?v=43",
+      thumb: "static/cards/thumbs/yinchuan.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #cbb193 0%, #876542 100%)",
     },
     {
@@ -369,7 +394,8 @@
       description:
         "巴洛克风情石雕与岭南老街比邻而立，碎石路串起明黄教堂与官也街香气，一步之间尽览四百年濠江风华。",
       highlights: ["大三巴牌坊", "官也街", "渔人码头"],
-      image: "static/cards/macau.jpg?v=42",
+      image: "static/cards/macau.webp?v=43",
+      thumb: "static/cards/thumbs/macau.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #d1b092 0%, #875e3c 100%)",
     },
     {
@@ -383,7 +409,8 @@
       description:
         "早起街头过早一碗热干面配蛋酒，乘轮渡横跨长江看黄鹤楼飞檐高耸，暮色里沿东湖绿道听浪。",
       highlights: ["黄鹤楼", "长江大桥", "东湖绿道"],
-      image: "static/cards/wuhan.jpg?v=42",
+      image: "static/cards/wuhan.webp?v=43",
+      thumb: "static/cards/thumbs/wuhan.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9eb8c4 0%, #4d6b7c 100%)",
     },
     {
@@ -397,7 +424,8 @@
       description:
         "百年法桐铺成城市绿廊，东郊紫金山掩映沧桑城垣，入夜画舫凌波照亮夫子庙的秦淮旧影。",
       highlights: ["中山陵", "夫子庙", "玄武湖"],
-      image: "static/cards/nanjing.jpg?v=42",
+      image: "static/cards/nanjing.webp?v=43",
+      thumb: "static/cards/thumbs/nanjing.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #a2b2b8 0%, #576b73 100%)",
     },
     {
@@ -411,7 +439,8 @@
       description:
         "漫天黄沙环抱一弯清澈月牙泉，千佛洞前听驼铃回响于苍茫戈壁，每一粒沙都在诉说河西丝路传奇。",
       highlights: ["鸣沙山月牙泉", "莫高窟", "阳关遗址"],
-      image: "static/cards/dunhuang.jpg?v=42",
+      image: "static/cards/dunhuang.webp?v=43",
+      thumb: "static/cards/thumbs/dunhuang.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #d6b68c 0%, #946b3b 100%)",
     },
     {
@@ -425,7 +454,8 @@
       description:
         "红瓦坡顶隐在海滨绿荫之间，沿着栈桥与八大关木栈道一路看浪，小麦岛日落时总有人在草坪弹琴。",
       highlights: ["栈桥", "八大关", "小麦岛"],
-      image: "static/cards/qingdao.jpg?v=42",
+      image: "static/cards/qingdao.webp?v=43",
+      thumb: "static/cards/thumbs/qingdao.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9cb8d4 0%, #4d6f91 100%)",
     },
     {
@@ -439,7 +469,8 @@
       description:
         "白天登岳麓山看爱晚亭枫影、赴橘子洲头吹江风，入夜整座城才真正苏醒在热烈鲜香的老街市集。",
       highlights: ["橘子洲", "岳麓山", "五一广场"],
-      image: "static/cards/changsha.jpg?v=42",
+      image: "static/cards/changsha.webp?v=43",
+      thumb: "static/cards/thumbs/changsha.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #afa1c0 0%, #604f77 100%)",
     },
     {
@@ -453,7 +484,8 @@
       description:
         "怪石松影隐现于翻涌云海之间，下山拐进皖南白墙黛瓦古村落，晨光里恰似流动的千里江山图。",
       highlights: ["光明顶", "迎客松", "宏村徽派"],
-      image: "static/cards/huangshan.jpg?v=42",
+      image: "static/cards/huangshan.webp?v=43",
+      thumb: "static/cards/thumbs/huangshan.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #9eb5ad 0%, #4b6961 100%)",
     },
     {
@@ -467,7 +499,8 @@
       description:
         "一扇花窗框住四季竹石，评弹余韵顺着平江路青石河道飘散，古典造园与当代几何建筑在此和谐共生。",
       highlights: ["拙政园", "平江路", "苏州博物馆"],
-      image: "static/cards/suzhou.jpg?v=42",
+      image: "static/cards/suzhou.webp?v=43",
+      thumb: "static/cards/thumbs/suzhou.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #aab3bb 0%, #5c6770 100%)",
     },
     {
@@ -481,7 +514,8 @@
       description:
         "伊水两岸卢舍那大佛静观千年，白马寺钟声沉远，夜幕降临应天门与洛邑古城瞬间重现盛唐流光。",
       highlights: ["龙门石窟", "白马寺", "洛邑古城"],
-      image: "static/cards/luoyang.jpg?v=42",
+      image: "static/cards/luoyang.webp?v=43",
+      thumb: "static/cards/thumbs/luoyang.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #cca0a6 0%, #8a505b 100%)",
     },
     {
@@ -495,7 +529,8 @@
       description:
         "老龙头巨龙般探入蔚蓝渤海，山海关雄踞燕山与海浪之间，沿着北戴河与阿那亚细沙漫步看一场纯净海上升日。",
       highlights: ["山海关", "老龙头", "阿那亚海岸"],
-      image: "static/cards/qinhuangdao.jpg?v=42",
+      image: "static/cards/qinhuangdao.webp?v=43",
+      thumb: "static/cards/thumbs/qinhuangdao.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #98b9d0 0%, #486c87 100%)",
     },
     {
@@ -509,7 +544,8 @@
       description:
         "燕尾脊飞挑在西街蓝天上，千年石塔与多元古迹藏在日常巷陌里，每一拐角都是慢下来的古早烟火。",
       highlights: ["西街开元寺", "浔埔村", "清净寺"],
-      image: "static/cards/quanzhou.jpg?v=42",
+      image: "static/cards/quanzhou.webp?v=43",
+      thumb: "static/cards/thumbs/quanzhou.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #c99a8d 0%, #7f4c40 100%)",
     },
     {
@@ -523,7 +559,8 @@
       description:
         "青砖镬耳墙与满洲花窗映照清晖水榭，从早茶双皮奶吃到深夜鱼生粥，用舌尖认识精巧温润的广府水乡。",
       highlights: ["清晖园", "华盖路", "渔人码头"],
-      image: "static/cards/shunde.jpg?v=42",
+      image: "static/cards/shunde.webp?v=43",
+      thumb: "static/cards/thumbs/shunde.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #c2ac96 0%, #775d43 100%)",
     },
     {
@@ -537,7 +574,8 @@
       description:
         "九层古塔矗立延河之畔，黄土窑洞记录下滚烫青春与初心岁月，日落时漫天金光洒满千沟万壑。",
       highlights: ["宝塔山", "延安革命纪念馆", "杨家岭"],
-      image: "static/cards/yanan.jpg?v=42",
+      image: "static/cards/yanan.webp?v=43",
+      thumb: "static/cards/thumbs/yanan.webp?v=43",
       fallbackGradient: "linear-gradient(135deg, #ccab84 0%, #866033 100%)",
     },
   ];
