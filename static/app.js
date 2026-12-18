@@ -392,12 +392,26 @@ function openHotelLivePriceMenu(triggerBtn, hotel, dayDate) {
   window.LiquidUI?.playSound?.("tick");
 }
 
-function setMapSyncBadge(visible, text = "正在匹配真实道路…") {
+let mapSyncHideTimer = 0;
+
+function setMapSyncBadge(visible, text = "正在匹配真实道路…", opts = {}) {
   const el = document.getElementById("mapSyncBadge");
   if (!el) return;
+  if (mapSyncHideTimer) {
+    window.clearTimeout(mapSyncHideTimer);
+    mapSyncHideTimer = 0;
+  }
   const txtEl = document.getElementById("mapSyncText");
   if (txtEl && text) txtEl.textContent = text;
+  el.classList.toggle("is-hint", Boolean(visible && opts.hint));
   el.hidden = !visible;
+  if (visible && opts.autoHideMs > 0) {
+    mapSyncHideTimer = window.setTimeout(() => {
+      mapSyncHideTimer = 0;
+      el.hidden = true;
+      el.classList.remove("is-hint");
+    }, opts.autoHideMs);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1972,6 +1986,7 @@ function applyPlanSnapshot(rawPlan, opts = {}) {
   amapLayerStore = null;
   budgetMeterState.lockedKey = null;
   budgetMeterState.hoveredKey = null;
+  rememberPlanRealLegs(currentPlan);
   optimisticRecomputeBudgetAndMetrics(currentPlan);
   renderAll();
   renderHistoryUI();
@@ -2093,6 +2108,9 @@ function openShowcasePlan(showcaseId) {
   if (!item || !item.plan) return;
   window.LiquidUI?.playSound?.("tap");
   applyPlanSnapshot(item.plan, { showcaseId: item.id });
+  if (isStaticShowcaseMode) {
+    ensureShowcaseRoutesLoaded();
+  }
 }
 
 function showStaticNoticeModal(actionLabel) {
@@ -4450,6 +4468,212 @@ const CLIENT_SUBWAY_CITIES = [
   "绍兴", "芜湖", "香港", "台北",
 ];
 const VALID_LEG_MODES = ["walk", "bus", "subway", "drive", "transit"];
+const SHOWCASE_ROUTES_URL = "static/showcase_routes.js?v=1";
+const SHORT_TO_KIND = { w: "walk", t: "transit", d: "drive" };
+const clientRouteCache = new Map();
+const clientSubwayKnown = new Set();
+let showcaseRoutesPromise = null;
+let showcaseRoutesState = "idle"; // "idle" | "loading" | "ready" | "error"
+
+function legHasGeometry(lg) {
+  return Boolean(
+    lg &&
+      Array.isArray(lg.segments) &&
+      lg.segments.some((s) => Array.isArray(s?.points) && s.points.length >= 2)
+  );
+}
+
+function rememberRealLeg(lg) {
+  if (!lg || !lg.is_real_amap || !lg.origin_coord || !lg.dest_coord || !legHasGeometry(lg)) return;
+  const pairKey = `${lg.origin_coord}|${lg.dest_coord}`;
+  if (legHasSubway(lg)) clientSubwayKnown.add(pairKey);
+  const mkey = effectiveLegModeKey(lg);
+  if (["walk", "bus", "subway", "drive"].includes(mkey)) {
+    clientRouteCache.set(`${pairKey}|${mkey}`, JSON.parse(JSON.stringify(lg)));
+  }
+}
+
+function rememberPlanRealLegs(plan) {
+  (plan?.days || []).forEach((d) => {
+    (d?.legs || []).forEach(rememberRealLeg);
+  });
+}
+
+function unpackShowcaseLeg(packed, hasSubway, spec, pref, fallbackModeKey) {
+  if (!packed || !Array.isArray(packed.g)) return null;
+  const segments = [];
+  for (const item of packed.g) {
+    if (!Array.isArray(item) || item.length < 3 || !Array.isArray(item[2])) continue;
+    const flat = item[2];
+    const points = [];
+    for (let i = 0; i + 1 < flat.length; i += 2) {
+      points.push([Number(flat[i]), Number(flat[i + 1])]);
+    }
+    if (points.length >= 2) {
+      segments.push({
+        kind: SHORT_TO_KIND[item[0]] || "transit",
+        label: String(item[1] || ""),
+        points,
+      });
+    }
+  }
+  if (!segments.length) return null;
+  const oCoord = coordStr(spec.flng, spec.flat);
+  const dCoord = coordStr(spec.tlng, spec.tlat);
+  const modeKey = packed.k || fallbackModeKey || "bus";
+  return {
+    from_name: spec.fn,
+    to_name: spec.tn,
+    distance_km: Number(packed.d) || 0,
+    duration_min: Math.max(1, Math.round(Number(packed.t) || 0)),
+    mode: packed.m || (modeKey === "walk" ? "步行" : modeKey === "drive" ? "打车/驾车" : modeKey === "subway" ? "地铁" : "公交"),
+    cost_yuan: Number(packed.c) || 0,
+    is_real_amap: true,
+    leg_type: spec.leg_type || "spot",
+    mode_key: modeKey,
+    preferred_mode: pref,
+    has_subway: Boolean(hasSubway || modeKey === "subway"),
+    transit_summary: packed.u || "",
+    origin_coord: oCoord,
+    dest_coord: dCoord,
+    segments,
+  };
+}
+
+function lookupCachedRealLeg(spec, pref, expectedModeKey, knownHasSubway) {
+  const oCoord = coordStr(spec.flng, spec.flat);
+  const dCoord = coordStr(spec.tlng, spec.tlat);
+  const pairKey = `${oCoord}|${dCoord}`;
+  const isExplicit = pref === "walk" || pref === "bus" || pref === "subway" || pref === "drive";
+
+  const hitMem = clientRouteCache.get(`${pairKey}|${expectedModeKey}`);
+  if (hitMem && legHasGeometry(hitMem)) {
+    const clone = JSON.parse(JSON.stringify(hitMem));
+    clone.from_name = spec.fn;
+    clone.to_name = spec.tn;
+    clone.leg_type = spec.leg_type || "spot";
+    clone.preferred_mode = pref;
+    if (knownHasSubway === true || clientSubwayKnown.has(pairKey)) clone.has_subway = true;
+    return clone;
+  }
+
+  const table = window.SHOWCASE_ROUTES;
+  if (!table || typeof table !== "object") return null;
+  const entry = table[pairKey];
+  if (!entry || !entry.m) return null;
+
+  const hasSub = Boolean(entry.s) || clientSubwayKnown.has(pairKey) || knownHasSubway === true;
+  let chosenKey = "";
+  let packed = null;
+
+  if (isExplicit) {
+    if (entry.m[pref]) {
+      chosenKey = pref;
+      packed = entry.m[pref];
+    } else if (pref === "subway" && entry.m.bus && !entry.s) {
+      return null;
+    }
+  } else {
+    const candidates = [expectedModeKey];
+    if (expectedModeKey === "subway") candidates.push("bus", "drive", "walk");
+    else if (expectedModeKey === "bus") candidates.push("subway", "drive", "walk");
+    else if (expectedModeKey === "walk") candidates.push("bus", "drive");
+    else candidates.push("bus", "walk");
+    for (const ck of candidates) {
+      if (ck && entry.m[ck]) {
+        chosenKey = ck;
+        packed = entry.m[ck];
+        break;
+      }
+    }
+  }
+
+  if (!packed) return null;
+  const leg = unpackShowcaseLeg(packed, hasSub, spec, pref, chosenKey);
+  if (leg) {
+    if (hasSub) clientSubwayKnown.add(pairKey);
+    const effKey = effectiveLegModeKey(leg);
+    if (effKey) clientRouteCache.set(`${pairKey}|${effKey}`, JSON.parse(JSON.stringify(leg)));
+    if (chosenKey && chosenKey !== effKey) {
+      clientRouteCache.set(`${pairKey}|${chosenKey}`, JSON.parse(JSON.stringify(leg)));
+    }
+  }
+  return leg;
+}
+
+function activeDayHasEstimatedLeg() {
+  const day = currentPlan?.days?.[activeDayIdx];
+  return Boolean(day && Array.isArray(day.legs) && day.legs.some((lg) => lg && !lg.is_real_amap));
+}
+
+function syncStaticRouteHintBadge() {
+  if (!isStaticShowcaseMode) return;
+  if (activeDayHasEstimatedLeg()) {
+    setMapSyncBadge(true, "静态演示未预存该组合道路，当前为直线估算", { hint: true, autoHideMs: 4200 });
+  } else {
+    setMapSyncBadge(false);
+  }
+}
+
+function hydrateStaticPlanRoutes() {
+  if (!isStaticShowcaseMode || !currentPlan || !window.SHOWCASE_ROUTES) return;
+  let changed = false;
+  for (const day of currentPlan.days || []) {
+    const hasEst = Array.isArray(day.legs) && day.legs.some((lg) => lg && !lg.is_real_amap);
+    if (!hasEst) continue;
+    const beforeReal = day.legs.filter((lg) => lg?.is_real_amap).length;
+    optimisticRebuildDayLegs(day);
+    const afterReal = day.legs.filter((lg) => lg?.is_real_amap).length;
+    if (afterReal > beforeReal) changed = true;
+  }
+  if (changed) {
+    optimisticRecomputeBudgetAndMetrics(currentPlan);
+    const panelEl = document.getElementById("panel");
+    const prevScroll = panelEl ? panelEl.scrollTop : 0;
+    renderMetrics();
+    renderActiveDay();
+    renderBudget();
+    renderMap({ fitMode: "none" });
+    if (panelEl) panelEl.scrollTop = prevScroll;
+  }
+  syncStaticRouteHintBadge();
+}
+
+function ensureShowcaseRoutesLoaded() {
+  if (!isStaticShowcaseMode) return Promise.resolve(false);
+  if (window.SHOWCASE_ROUTES && typeof window.SHOWCASE_ROUTES === "object") {
+    showcaseRoutesState = "ready";
+    return Promise.resolve(true);
+  }
+  if (showcaseRoutesPromise) return showcaseRoutesPromise;
+
+  showcaseRoutesState = "loading";
+  showcaseRoutesPromise = new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = SHOWCASE_ROUTES_URL;
+    s.async = true;
+    s.onload = () => {
+      if (window.SHOWCASE_ROUTES && typeof window.SHOWCASE_ROUTES === "object") {
+        showcaseRoutesState = "ready";
+        hydrateStaticPlanRoutes();
+        resolve(true);
+      } else {
+        showcaseRoutesState = "error";
+        showcaseRoutesPromise = null;
+        syncStaticRouteHintBadge();
+        resolve(false);
+      }
+    };
+    s.onerror = () => {
+      showcaseRoutesState = "error";
+      showcaseRoutesPromise = null;
+      syncStaticRouteHintBadge();
+      resolve(false);
+    };
+    document.head.appendChild(s);
+  });
+  return showcaseRoutesPromise;
+}
 
 function effectiveLegModeKey(lg) {
   if (!lg) return "bus";
@@ -4649,6 +4873,7 @@ function optimisticRebuildDayLegs(day) {
   }
 
   const prevLegs = day.legs || [];
+  prevLegs.forEach(rememberRealLeg);
   const overrides = new Map();
   const subwayHints = new Map();
   prevLegs.forEach((l) => {
@@ -4670,7 +4895,11 @@ function optimisticRebuildDayLegs(day) {
   for (const spec of specs) {
     const legKey = `${spec.leg_type}|${spec.fn}|${spec.tn}`;
     const coordKey = `${coordStr(spec.flng, spec.flat)}|${coordStr(spec.tlng, spec.tlat)}`;
-    const knownHasSubway = subwayHints.has(coordKey) || subwayHints.has(legKey) ? true : null;
+    const staticEntry = window.SHOWCASE_ROUTES?.[coordKey];
+    let knownHasSubway = subwayHints.has(coordKey) || subwayHints.has(legKey) || clientSubwayKnown.has(coordKey) ? true : null;
+    if (knownHasSubway === null && staticEntry && typeof staticEntry.s === "number") {
+      knownHasSubway = staticEntry.s === 1;
+    }
     const pref = overrides.get(legKey) || null;
     const straight = clientHaversineKm(spec.flng, spec.flat, spec.tlng, spec.tlat);
     const expectedModeKey =
@@ -4687,10 +4916,15 @@ function optimisticRebuildDayLegs(day) {
       nextLegs.push(reused);
       if (!reused.is_real_amap) hasPendingReal = true;
     } else {
-      hasPendingReal = true;
-      nextLegs.push(
-        estimateClientLeg(spec.fn, spec.flng, spec.flat, spec.tn, spec.tlng, spec.tlat, spec.leg_type, pref, knownHasSubway)
-      );
+      const cached = lookupCachedRealLeg(spec, pref, expectedModeKey, knownHasSubway);
+      if (cached) {
+        nextLegs.push(cached);
+      } else {
+        hasPendingReal = true;
+        nextLegs.push(
+          estimateClientLeg(spec.fn, spec.flng, spec.flat, spec.tn, spec.tlng, spec.tlat, spec.leg_type, pref, knownHasSubway)
+        );
+      }
     }
   }
 
@@ -5151,7 +5385,16 @@ function deleteSpot(idx) {
 async function triggerRecalculate(opts = {}) {
   if (!currentPlan) return;
   if (isStaticShowcaseMode) {
-    setMapSyncBadge(false);
+    if (activeDayHasEstimatedLeg()) {
+      if (showcaseRoutesState === "ready") {
+        syncStaticRouteHintBadge();
+      } else {
+        setMapSyncBadge(true, "正在加载示例真实道路…");
+        ensureShowcaseRoutesLoaded();
+      }
+    } else {
+      setMapSyncBadge(false);
+    }
     return;
   }
   if (recalcController) {
@@ -5172,6 +5415,7 @@ async function triggerRecalculate(opts = {}) {
     const updated = await resp.json();
     if (seq !== recalcSeq) return;
     currentPlan = updated;
+    rememberPlanRealLegs(currentPlan);
     setMapSyncBadge(false);
 
     const panelEl = document.getElementById("panel");

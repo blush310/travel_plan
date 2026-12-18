@@ -3610,6 +3610,10 @@ details.callout ul { margin: 7px 0 2px 22px; color: var(--ink-2); font-size: 12p
   width: 7px; height: 7px; border-radius: 50%; background: var(--primary);
   animation: syncPulse 1.1s ease-in-out infinite;
 }
+.map-sync-badge.is-hint .sync-dot {
+  background: var(--amber);
+  animation: none;
+}
 @keyframes syncPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.75); }
