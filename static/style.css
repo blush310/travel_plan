@@ -5107,6 +5107,7 @@ details.callout ul { margin: 7px 0 2px 22px; color: var(--ink-2); font-size: 12p
   z-index: 1200;
   width: 376px;
   max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 76px);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.90);
   -webkit-backdrop-filter: blur(28px) saturate(185%);
@@ -5132,6 +5133,7 @@ details.callout ul { margin: 7px 0 2px 22px; color: var(--ink-2); font-size: 12p
   align-items: center;
   justify-content: space-between;
   padding: 2px 4px 4px;
+  flex-shrink: 0;
 }
 .showcase-pop-title {
   font-size: 13.5px;
@@ -5148,6 +5150,22 @@ details.callout ul { margin: 7px 0 2px 22px; color: var(--ink-2); font-size: 12p
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
+}
+.showcase-pop-list::-webkit-scrollbar {
+  width: 5px;
+}
+.showcase-pop-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.showcase-pop-list::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.20);
+  border-radius: 999px;
 }
 .showcase-card {
   width: 100%;
@@ -5261,6 +5279,7 @@ details.callout ul { margin: 7px 0 2px 22px; color: var(--ink-2); font-size: 12p
   color: #64748b;
   text-align: center;
   padding: 2px 4px 0;
+  flex-shrink: 0;
 }
 
 .modal-static-notice {
@@ -5280,7 +5299,7 @@ details.callout ul { margin: 7px 0 2px 22px; color: var(--ink-2); font-size: 12p
 }
 .static-notice-examples {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9px;
 }
 .static-notice-ex-btn {

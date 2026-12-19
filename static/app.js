@@ -1878,7 +1878,8 @@ function renderHistoryUI() {
   const clearBtn = document.getElementById("clearHistoryBtn");
   clearBtn.hidden = isStaticShowcaseMode || historyItems.length === 0;
   if (isStaticShowcaseMode) {
-    listEl.innerHTML = `<div class="history-empty">当前为在线静态展示版，未连接本地数据库；请点击右上角「规划示例」直接体验 3 份完整行程，或本地部署后自动保存你的规划记录。</div>`;
+    const showcaseLen = getShowcasePlans().length;
+    listEl.innerHTML = `<div class="history-empty">当前为在线静态展示版，未连接本地数据库；请点击右上角「规划示例」直接体验 ${showcaseLen} 份完整行程，或本地部署后自动保存你的规划记录。</div>`;
     return;
   }
   if (historyItems.length === 0) {
@@ -2012,6 +2013,10 @@ function renderShowcaseCards() {
     countEl.textContent = String(list.length);
     countEl.hidden = list.length === 0;
   }
+  const noticeCountEl = document.getElementById("staticNoticeCount");
+  if (noticeCountEl) {
+    noticeCountEl.textContent = String(list.length);
+  }
   const popList = document.getElementById("showcasePopoverList");
   if (popList) {
     if (!list.length) {
@@ -2079,8 +2084,10 @@ function positionShowcasePopover() {
   const popW = Math.min(376, vw - 24);
   const rightPx = Math.max(12, vw - rect.right);
   const maxRight = Math.max(12, vw - popW - 12);
-  pop.style.top = `${Math.round(rect.bottom + 8)}px`;
+  const topPx = Math.round(rect.bottom + 8);
+  pop.style.top = `${topPx}px`;
   pop.style.right = `${Math.min(Math.round(rightPx), maxRight)}px`;
+  pop.style.maxHeight = `${Math.max(240, window.innerHeight - topPx - 14)}px`;
 }
 
 function openShowcasePopover() {
@@ -4468,7 +4475,7 @@ const CLIENT_SUBWAY_CITIES = [
   "绍兴", "芜湖", "香港", "台北",
 ];
 const VALID_LEG_MODES = ["walk", "bus", "subway", "drive", "transit"];
-const SHOWCASE_ROUTES_URL = "static/showcase_routes.js?v=1";
+const SHOWCASE_ROUTES_URL = "static/showcase_routes.js?v=2";
 const SHORT_TO_KIND = { w: "walk", t: "transit", d: "drive" };
 const clientRouteCache = new Map();
 const clientSubwayKnown = new Set();
